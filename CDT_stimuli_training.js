@@ -2,7 +2,7 @@
 // I added manually:     * canvasScale_training - translationFromCenter_training
 // I separate the last 5 elements (target data) as a new trial
 
-//Scaled for 500x500 pixes canvas
+//Scaled for 600x00 pixes canvas
 const canvasScale_training = 600; //probar opciones como window.innerWidth/2;
 
 // square size
@@ -12,18 +12,25 @@ const squareDimension_training = canvasScale_training / 10;
 const translationFromCenter_training = squareDimension_training / 2;
 
 TRIAL_DURATION_STIMULUS_training = 150 * 2
-TRIAL_DURATION_RETENTION_training = 900 * 2
+TRIAL_DURATION_RETENTION_training = 900 
+TRIAL_DURATION_POST_TRIAL_training = 900 
 TRIAL_DURATION_TARGET_training = 5000
 
 KEY_CHOICES_STIMULUS_training = jsPsych.NO_KEYS
-KEY_CHOICES_TARGET_training = ["a", "l"]
+KEY_CHOICES_TARGET_training = ["d", "l"]
 
-PROMPT_TARGET_training = `<h2 style='position: absolute'> Â¿Igual (A) o diferente (L)? </h2>`;
+// PROMPT_TARGET_training = `<h2 style='position: absolute'> ¿Igual (A) o diferente (L)? </h2>`;
+PROMPT_TARGET_training = `<h2 style='position: absolute'> </h2>`;
 
 // Estructura del trial: Muestro estimulos, muestro solo cruz (retencion), finalmente muestro target con prompt y espero respuesta
 
 CDT_stimuli_training = [
-{
+  {
+    keyChoices: KEY_CHOICES_STIMULUS_training,
+    trialDuration: TRIAL_DURATION_RETENTION_training,
+    
+  },
+  {
   trialnum: 1,
   trialDuration: TRIAL_DURATION_STIMULUS_training,
   condit: "same",
@@ -64,18 +71,41 @@ CDT_stimuli_training = [
 },
 {
   keyChoices: KEY_CHOICES_STIMULUS_training,
-  trialDuration: TRIAL_DURATION_RETENTION_training
+  trialDuration: TRIAL_DURATION_RETENTION_training,
+  
 },
 {
+  testPart: 'training',
   upper_left_target_x: 0.14 * canvasScale_training - translationFromCenter_training,
   upper_left_target_y: -0.41 * canvasScale_training - translationFromCenter_training,
   presented_target: 1,
   color_target: "blue",
-  corr_ans: "a",
+  corr_ans: "d",
   keyChoices: KEY_CHOICES_TARGET_training,
   prompt: PROMPT_TARGET_training,
-  trialDuration: TRIAL_DURATION_TARGET_training
+  trialDuration: TRIAL_DURATION_TARGET_training,
+
 },
+{
+  keyChoices: KEY_CHOICES_STIMULUS_training,
+  trialDuration: TRIAL_DURATION_POST_TRIAL_training
+},
+{
+  trialDuration: 1000,
+  prompt: function(){
+    var last_trial_correct = jsPsych.data.get().last(2).values()[0].correct;
+    console.log('last_trial_correct: ',last_trial_correct)
+    if(last_trial_correct){
+    return "<h1 style = 'font-size:50px;position: absolute; left: 45%;color: green;'>¡Correcto!</h2>";
+    } else {
+    return "<h1 style = 'font-size:50px;position: absolute;left: 45%; color: red;'>Incorrecto</h2>"
+    }
+  }
+  },
+  {
+    keyChoices: KEY_CHOICES_STIMULUS_training,
+    trialDuration: TRIAL_DURATION_POST_TRIAL_training
+  },
 {
   trialnum: 2,
   trialDuration: TRIAL_DURATION_STIMULUS_training,
@@ -117,9 +147,11 @@ CDT_stimuli_training = [
 },
 {
   keyChoices: KEY_CHOICES_STIMULUS_training,
-  trialDuration: TRIAL_DURATION_RETENTION_training
+  trialDuration: TRIAL_DURATION_RETENTION_training,
+
 },
 {
+  testPart: 'training',
   upper_left_target_x: -0.27 * canvasScale_training - translationFromCenter_training,
   upper_left_target_y: 0.41 * canvasScale_training - translationFromCenter_training,
   presented_target: 1,
@@ -128,6 +160,26 @@ CDT_stimuli_training = [
   keyChoices: KEY_CHOICES_TARGET_training,
   prompt: PROMPT_TARGET_training,
   trialDuration: TRIAL_DURATION_TARGET_training
+},
+{
+  keyChoices: KEY_CHOICES_STIMULUS_training,
+  trialDuration: TRIAL_DURATION_POST_TRIAL_training
+},
+{
+  trialDuration: 1000,
+  prompt: function(){
+    var last_trial_correct = jsPsych.data.get().last(2).values()[0].correct;
+    console.log('last_trial_correct: ',last_trial_correct)
+    if(last_trial_correct){
+      return "<h1 style = 'font-size:50px;position: absolute; left: 45%;color: green;'>¡Correcto!</h2>";
+    } else {
+    return "<h1 style = 'font-size:50px;position: absolute;left: 45%; color: red;'>Incorrecto</h2>"
+    }
+  }
+},
+{
+  keyChoices: KEY_CHOICES_STIMULUS_training,
+  trialDuration: TRIAL_DURATION_POST_TRIAL_training
 },
 {
   trialnum: 3,
@@ -173,20 +225,42 @@ CDT_stimuli_training = [
   trialDuration: TRIAL_DURATION_RETENTION_training
 },
 {
+  testPart: 'training',
   upper_left_target_x: -0.14 * canvasScale_training - translationFromCenter_training,
   upper_left_target_y: 0.27 * canvasScale_training - translationFromCenter_training,
   presented_target: 1,
   color_target: "green",
-  corr_ans: "a",
+  corr_ans: "d",
   keyChoices: KEY_CHOICES_TARGET_training,
   prompt: PROMPT_TARGET_training,
   trialDuration: TRIAL_DURATION_TARGET_training
 },
 {
+  keyChoices: KEY_CHOICES_STIMULUS,
+  trialDuration: TRIAL_DURATION_POST_TRIAL_training
+},
+{
+  trialDuration: 1000,
+  prompt: function(){
+    var last_trial_correct = jsPsych.data.get().last(2).values()[0].correct;
+    console.log('last_trial_correct: ',last_trial_correct)
+    if(last_trial_correct){
+      return "<h1 style = 'font-size:50px;position: absolute; left: 45%;color: green;'>¡Correcto!</h2>";
+    } else {
+    return "<h1 style = 'font-size:50px;position: absolute;left: 45%; color: red;'>Incorrecto</h2>"
+    }
+  }
+  },
+  {
+    keyChoices: KEY_CHOICES_STIMULUS_training,
+    trialDuration: TRIAL_DURATION_POST_TRIAL_training
+  },
+{
   trialnum: 4,
   trialDuration: TRIAL_DURATION_STIMULUS_training,
   condit: "different",
   stimamt: 8,
+  text: '+',
   upper_left_x: 0.14 * canvasScale_training - translationFromCenter_training,
   upper_left_y: 0.41 * canvasScale_training - translationFromCenter_training,
   color: "green",
@@ -226,6 +300,7 @@ CDT_stimuli_training = [
   trialDuration: TRIAL_DURATION_RETENTION_training
 },
 {
+  testPart: 'training',
   upper_left_target_x: 0.27 * canvasScale_training - translationFromCenter_training,
   upper_left_target_y: -0.14 * canvasScale_training - translationFromCenter_training,
   presented_target: 1,
@@ -235,4 +310,21 @@ CDT_stimuli_training = [
   prompt: PROMPT_TARGET_training,
   trialDuration: TRIAL_DURATION_TARGET_training
 },
+{
+  keyChoices: KEY_CHOICES_STIMULUS_training,
+  trialDuration: TRIAL_DURATION_POST_TRIAL_training
+},
+{
+  // type: 'html-keyboard-response',
+  trialDuration: 1000,
+  prompt: function(){
+    var last_trial_correct = jsPsych.data.get().last(2).values()[0].correct;
+    console.log('last_trial_correct: ',last_trial_correct)
+    if(last_trial_correct){
+      return "<h1 style = 'font-size:50px;position: absolute; left: 45%;color: green;'>¡Correcto!</h2>";
+    } else {
+    return "<h1 style = 'font-size:50px;position: absolute;left: 45%; color: red;'>Incorrecto</h2>"
+    }
+  }
+  }
 ];

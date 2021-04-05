@@ -2,6 +2,16 @@
 // I added manually:     * canvasScale - translationFromCenter
 // I separate the last 5 elements (target data) as a new trial
 
+
+//Scaled for 500x500 pixes canvas
+const canvasScale = 600; //probar opciones como window.innerWidth/2;
+
+// square size
+const squareDimension = canvasScale / 20;
+
+// Square translation, because I receive the center position of the square but the drawing in canvas use the upper left point.
+const translationFromCenter = squareDimension / 2;
+
 CDT_stimuli = [
   {
     trialnum: 1,
