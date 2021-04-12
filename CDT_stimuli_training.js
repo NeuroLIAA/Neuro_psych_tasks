@@ -66,7 +66,7 @@ CDT_stimuli_training = [
   upper_left_x8: -0.41 * canvasScale_training - translationFromCenter_training,
   upper_left_y8: 0.41 * canvasScale_training - translationFromCenter_training,
   color8: "yellow",
-  presented8: 0,
+  presented8: 0,  
   keyChoices: KEY_CHOICES_STIMULUS_training
 },
 {
@@ -236,7 +236,7 @@ CDT_stimuli_training = [
   trialDuration: TRIAL_DURATION_TARGET_training
 },
 {
-  keyChoices: KEY_CHOICES_STIMULUS,
+  keyChoices: KEY_CHOICES_STIMULUS_training,
   trialDuration: TRIAL_DURATION_POST_TRIAL_training
 },
 {

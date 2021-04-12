@@ -13,8 +13,9 @@
 
     <!-- Stimuli -->
     <!-- <script src="CDT_stimuli_test.js"></script> -->
-    <script src="CDT_stimuli_test_shuffled.js"></script>
-    <script src="CDT_stimuli_training.js"></script>
+    <!-- <script src="CDT_stimuli_test_shuffled.js"></script> -->
+    <script src="CDT_stimuli_test_4_and_6_shuffled.js"></script>
+    <script src="CDT_stimuli_training_4_and_6.js"></script>
 
     <!-- <script src="CDT_stimuli.js"></script> -->
     <link rel="stylesheet" href="jsPsych/css/jspsych_2.css" />
@@ -29,13 +30,13 @@
     jsPsych.data.addProperties({'innerX': window.innerWidth});
     jsPsych.data.addProperties({'innerY': window.innerHeight});
 
-    /* define full screen trial */
+     /* define full screen trial */
 
-    var fullscreen_trial = {
+     var fullscreen_trial = {
       type: "fullscreen",
       fullscreen_mode: true,
       message:
-        "<p>Le damos la bienvenida al experimento, por favor presione el botón para ir a pantalla completa </p>",
+        "<p>Te damos la bienvenida al experimento, por favor presioná el botón para ir a pantalla completa. </p>",
       button_label: "Pantalla completa",
     };
 
@@ -45,7 +46,7 @@ var welcome_block = {
             screen_id: "Bienvenidx"
         },
         type: "survey-html-form",
-        preamble: "<p>¡Te damos la bienvenida al experimento!</p>" + "Por favor, completa los siguientes datos: </p> </p> ",
+        preamble: `<h3>La duración aproximada es de 12 minutos <br> Por favor, completá los siguientes datos: </h3> `,
         html: 
             `<table>
                 <tr>
@@ -55,24 +56,30 @@ var welcome_block = {
                 <td align="right">E-mail:</td>
                     <td align="left"><input name="mail" type="email" required="" /></td>
                 </tr>
-            </table>`,
+                <tr>
+                    <td align="right">Mano hábil:</td>
+                    <td align="left"><input list="hand" id="hand-choice" name="hand-choice" required=true><datalist id="hand"> 
+                    <option value="izquierda">  <option value="derecha"> </datalist></td>
+                    </tr>
+            </table> <br>`,
 
             button_label: "Continuar"
-            };
+        };
+
    // Instructions trial at begining of the experiment
         var start_instructions = {
         type: "html-keyboard-response",
-        stimulus: ` <h1 style = 'margin: 30px;'> En el siguiente experimento tendrás que recordar cuadrados de colores</h1> <hr>
-                  <h2 style = 'margin: 50px;line-height:1.5;'> Cada ensayo comenzará con una cruz de fijación (por favor intenta mantener todo el tiempo tu mirada en ella, te ayudará a realizar la tarea). </h2>
+        stimulus: ` <h1 style = 'margin: 30px;'> En el siguiente experimento tendrás que recordar cuadrados de colores. </h1> <hr>
+                  <h2 style = 'margin: 50px;line-height:1.5;'> Cada ensayo comenzará con una cruz de fijación. Por favor intentá mantener todo el tiempo tu mirada en ella, te ayudará a realizar la tarea. </h2>
         
-            <h2 style = 'margin: 50px;'> Luego se te mostrarán 4 u 8 cuadrados muy brevemente, el objetivo es recordar todos los que puedas </h2>
+            <h2 style = 'margin: 50px;'> Luego se te mostrarán 4 o 6 cuadrados muy brevemente, el objetivo es recordar todos los que puedas </h2>
 
-            <h2 style = 'margin: 50px;'> Unos instantes después reaparecerá solo uno</h2>
+            <h2 style = 'margin: 50px;'> Unos instantes después desaparecerán todos y aprecerá uno solo uno en la pantalla. </h2>
 
             <h2 style = 'margin: 50px; line-height:1.5;'> Si este último se corresponde tanto en <b>POSICIÓN</b> como en <b>COLOR</b> con la presentación inicial, tendrás que presionar la tecla <b> L </b> ("son iguales"), de no ser así, 
-             la respuesta correcta será la tecla <b> D </b> ("son diferentes")
+             la respuesta correcta será la tecla <b> D </b> ("son diferentes").
              </h2> <hr>
-             <h1><strong> Presione cualquier tecla para continuar.</strong></h1>
+             <h1><strong> Presioná cualquier tecla para continuar. </strong></h1>
         `,
         post_trial_gap: 1000
         };
@@ -82,28 +89,29 @@ var welcome_block = {
     type: 'image-keyboard-response',
     stimulus: 'img/cdt_examples_all.png',
     prompt: `
-    <h1> Es necesario que coincida tanto la posición como el color </h1><hr>
-    <h1><strong> Presione cualquier tecla para continuar.</strong></h1>`,
+    <h1> Es necesario que coincidan tanto la posición como el color </h1><hr>
+    <h1><strong> Presioná cualquier tecla para continuar.</strong></h1>`,
 };
 
     // PRACTICE Instructions trial
 
-    let instructions_training = {
+      let instructions_training = {
+
         type: "html-keyboard-response",
         stimulus: ` <h1 style = 'margin: 30px;'> Primero vamos a tener unos ensayos de prueba </h1> <hr>
 
-            <h2 style = 'margin: 50px; line-height:1.5;'> RECORDÁ: <br><br>
+          <h2 style = 'margin: 50px; line-height:1.5;'> RECORDÁ: <br><br>
               
-            <b>POSICIÓN</b> y <b>COLOR</b> IGUALES: presioná <b> L </b> <br>
+          <b>POSICIÓN</b> y <b>COLOR</b> IGUALES: presioná <b> L </b> <br>
             
-            POSICIÓN</b> o <b>COLOR</b> DIFERENTES: presioná<b> D </b> <br><br>
+          POSICIÓN</b> o <b>COLOR</b> DIFERENTES: presioná <b> D </b> <br><br>
 
-            Es importante que contestes siempre aunque no tengas plena seguridad en tu respuesta <br> ¡Te va a ir mejor!
-             </h2> <hr>
-             <h1><strong> Presione cualquier tecla para empezar los ensayos de prueba.</strong></h1>
+          Es importante que contestes siempre aunque no tengas plena seguridad en tu respuesta <br> ¡Te va a ir mejor!
+          </h2> <hr>
+          <h1><strong> Presioná cualquier tecla para empezar los ensayos de prueba.</strong></h1>
         `,
         post_trial_gap: 2000
-        };
+      };
 
     // Instructions before the real data collection begins
     var instructions_test_begin = {
@@ -122,12 +130,12 @@ var welcome_block = {
 
                   Al final vas a poder ver tus resultados
                   </h2> <hr>
-                  <h1><strong> Presione cualquier tecla para empezar el experimento.</strong></h1>
-`,
+                  <h1><strong> Presioná cualquier tecla para empezar el experimento.</strong></h1>
+                  
+                  `,
         post_trial_gap: 2000
-        };
-
-
+        
+      };
 
 
   // ***************************** TRAINING ************************************************
@@ -135,7 +143,6 @@ var welcome_block = {
   // Training: Este lo divido en 4 para poder dar feedback ******************************************************
   //1. Muestro estimulos | 2. retention time | 3. decision | 4. feedback  
   
-
   // 1. Muestro estimulos TRAINING
   let stimuli_training =   {
           on_start: function(trial) {
@@ -255,6 +262,7 @@ var welcome_block = {
           post_trial_gap: jsPsych.timelineVariable("postTrialGap"),
 
           data: {
+            trial_num: jsPsych.timelineVariable("trialnum"),
             test_part: jsPsych.timelineVariable("testPart"),
             trial_duration: jsPsych.timelineVariable("trialDuration"),
             corr_ans: jsPsych.timelineVariable("corr_ans"),
@@ -323,8 +331,8 @@ var welcome_block = {
       stimuli_training
       ],
 
-      timeline_variables: CDT_stimuli_training
- 
+      timeline_variables: CDT_stimuli_training_4_and_6 
+
     };
     
 // ***************************** TEST ************************************************
@@ -448,6 +456,9 @@ let stimuli_test =   {
           post_trial_gap: jsPsych.timelineVariable("postTrialGap"),
 
           data: {
+            trial_num: jsPsych.timelineVariable("trialnum"),
+            condit: jsPsych.timelineVariable("condit"),
+            stimamt: jsPsych.timelineVariable("stimamt"),
             test_part: jsPsych.timelineVariable("testPart"),
             trial_duration: jsPsych.timelineVariable("trialDuration"),
             corr_ans: jsPsych.timelineVariable("corr_ans"),
@@ -516,8 +527,8 @@ let stimuli_test =   {
       stimuli_test
       ],
 
-      timeline_variables: CDT_stimuli_test_shuffled
- 
+      timeline_variables: CDT_stimuli_test_4_and_6_shuffled 
+
     };
 
 
@@ -530,8 +541,8 @@ let stimuli_test =   {
     document.body.style.cursor = 'auto';
   }, 
   type: "html-button-response",
-  stimulus: `<h3>El experimento finalizó. En la siguiente pantalla verá sus resultados.</h3><hr>
-          <h2><strong>Es muy importante que luego de verlos presione en el botón <b>"Enviar datos y terminar"</b></h2>`,
+  stimulus: `<h3>El experimento finalizó. En la siguiente pantalla verás tus resultados.</h3><hr>
+          <h2><strong>Es muy importante que luego de verlos presiones en el botón <b>"Enviar datos y terminar"</b></h2>`,
   choices: ['<strong>Ver resultados</strong>']
   };
   
@@ -697,8 +708,18 @@ let stimuli_test =   {
             };
 
     jsPsych.init({
-      timeline: [fullscreen_trial,welcome_block,start_instructions,explanation,instructions_training,  training_procedure,instructions_test_begin,test_procedure, greetings, debrief_block],
-      // timeline: [fullscreen_trial,explanation],
+      timeline: [
+      // fullscreen_trial,
+      // welcome_block,
+      // start_instructions,
+      // explanation,
+      // instructions_training,
+      // training_procedure,
+      instructions_test_begin,
+      test_procedure, 
+      greetings, 
+      debrief_block],
+
       on_finish: function () {
           //Go to URL
           location.href = "https://gej1.github.io/liaa/"

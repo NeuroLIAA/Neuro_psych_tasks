@@ -2509,7 +2509,7 @@ CDT_stimuli_test_shuffled =   [
     },
     {
       trialnum: 29,
-        keyChoices: KEY_CHOICES_STIMULUS,
+      keyChoices: KEY_CHOICES_STIMULUS,
       trialDuration: 900,
     },
     {

@@ -48,7 +48,7 @@ const STIMULUS_WIDTH = 150
 var fullscreen_trial = {
   type: 'fullscreen',
   fullscreen_mode: true,
-  message: '<h2>Le damos la bienvenida al experimento,</h2>'+' <h2>por favor presione el botón para ir a pantalla completa </h2>',
+  message: '<h2>Te damos la bienvenida al experimento,</h2>'+' <h2>por favor presioná el botón para ir a pantalla completa </h2>',
   button_label: 'Pantalla completa'
 }
 
@@ -58,7 +58,7 @@ var welcome_block = {
             screen_id: "Bienvenidx"
         },
         type: "survey-html-form",
-        preamble: "<p>¡Te damos la bienvenida al experimento!</p>" + "Por favor, completa los siguientes datos: </p> </p> ",
+        preamble: "<h3> Por favor, completá los siguientes datos: </h3> ",
         html: 
             `<table>
                 <tr>
@@ -68,10 +68,10 @@ var welcome_block = {
                 <td align="right">E-mail:</td>
                     <td align="left"><input name="mail" type="email" required="" /></td>
                 </tr>
-            </table>`,
-
+            </table><br>`,
             button_label: "Continuar"
             };
+
 
 
 /* define instructions trial */
@@ -81,15 +81,15 @@ var start_instructions = {
 type: "html-keyboard-response",
 stimulus: "<p> En el siguiente experimento, un círculo va a aparecer " +
   "en el centro de la pantalla.</p><p>Si el círculo es <strong>azul</strong>, " +
-  "presione la barra espaciadora lo más rápido que pueda.</p>" +
-  "<p>Si el círculo es <strong>naranja</strong>, no presione ninguna tecla " +
+  "presioná la barra espaciadora lo más rápido que puedas.</p>" +
+  "<p>Si el círculo es <strong>naranja</strong>, no presiones ninguna tecla " +
   "<div style='width: 700px;'>"+
   "<div style='float: left;'><img src='jsPsych/examples/img/blue.png'></img>" +
-  "<p class='small'><strong>✅ Presione la barra</strong></p></div>" +
+  "<p class='small'><strong>✅ Presioná la barra </strong></p></div>" +
   "<div class='float: right;'><img src='jsPsych/examples/img/orange.png'></img>" +
-  "<p class='small'><strong>❌ No presione nada</strong></p></div>" +
+  "<p class='small'><strong>❌ No presiones nada</strong></p></div>" +
   "</div>"+
-  "<p><strong>Coloque su dedo sobre la barra y cuando lo desee presionela para comenzar.</strong></p>",
+  "<p><strong>Coloquá tu dedo sobre la barra y cuando lo desees presionala para comenzar.</strong></p>",
 post_trial_gap: 1000
 };
 
@@ -97,7 +97,7 @@ post_trial_gap: 1000
 var instructions_training = {
 type: "html-keyboard-response",
 stimulus: "<h1> Primero vamos a tener unos ensayos de prueba</h1>" +
-  "<h2><strong>Coloque su dedo sobre la barra y cuando lo desee presionela para comenzar el entrenamiento.</h2></p>",
+  "<h2><strong>Colocá tu dedo sobre la barra y cuando lo desees presionala para comenzar el entrenamiento.</h2></p>",
 post_trial_gap: 2000
 };
 
@@ -105,8 +105,8 @@ post_trial_gap: 2000
 var instructions_test_begin = {
 type: "html-keyboard-response",
 stimulus: "<h1> A continuación comenzará el experimento </h1>" +
-  "<h3> Va a ser más rápido, así que intente estar atento a la pantalla </h3>"+
-  "<h2><strong>Coloque su dedo sobre la barra y cuando lo desee presionela para comenzar.</h2></p>",
+  "<h3> Va a ser más rápido, así que intentá estar atento a la pantalla </h3>"+
+  "<h2><strong>Colocá tu dedo sobre la barra y cuando lo desees presionala para comenzar.</h2></p>",
 post_trial_gap: 2000
 };
 
@@ -225,8 +225,8 @@ randomize_order: true
     document.body.style.cursor = 'auto';
   }, 
   type: "html-button-response",
-  stimulus: `<h3>El experimento finalizó. En la siguiente pantalla verá sus resultados.</h3><hr>
-          <h2><strong>Es muy importante que luego de verlos presione en el botón <b>"Enviar datos y terminar"</b></h2>`,
+  stimulus: `<h3>El experimento finalizó. En la siguiente pantalla verás tus resultados.</h3><hr>
+          <h2><strong>Es muy importante que luego de verlos presiones en el botón <b>"Enviar datos y terminar"</b></h2>`,
   choices: ['<strong>Ver resultados</strong>']
   };
   
@@ -401,8 +401,16 @@ randomize_order: true
 /* start the experiment */
 jsPsych.init({
 
-timeline: [fullscreen_trial,welcome_block, start_instructions,instructions_training,training_procedure, 
-        instructions_test_begin , test_procedure,greetings, debrief_block],
+timeline: [ 
+            fullscreen_trial,
+            welcome_block, 
+            start_instructions,
+            instructions_training,
+            training_procedure, 
+            instructions_test_begin,
+            test_procedure,greetings,
+            debrief_block
+          ],
 
 preload_images: images,
 on_finish: function() {
