@@ -10,6 +10,9 @@
     <script src="jsPsych/plugins/jspsych-image-keyboard-response.js"></script>
     <script src="jsPsych/plugins/jspsych-fullscreen.js"></script>
     <script src="jsPsych/plugins/jspsych-survey-html-form.js"></script>
+    <script src="jsPsych/plugins/jspsych-psychophysics.js"></script>
+
+    
 
     <link rel="stylesheet" href="jsPsych/css/jspsych_2.css"></link>
 </head>
@@ -29,15 +32,16 @@ images = ['jsPsych/examples/img/blue.png','jsPsych/examples/img/orange.png']
 
 var timeline = [];
 
-//Parameters
+//Parameters 
+const FIXATION_STARTS_TRAIN = 150*2 //ITI
+const CIRCLE_DURATION_TRAIN = 150*2
+const TRIAL_DURATION_TRAIN = 600*2 // (FIXATION_DURATION_TEST  + FIXATION_DURATION_TEST)
+const TRAINING_PROCEDURE_REPS = 3 // The final number of trials =  TRAIN_PROCEDURE_TRAINING_REPS * training_stimuli.length
 
-const FIXATION_DURATION_TRAINING = 900
-const TRIAL_DURATION_TRAINING = 900
-const TRAINING_PROCEDURE_REPS = 3 // The final number of trials =  TEST_PROCEDURE_TRAINING_REPS * training_stimuli.length
-
-const FIXATION_DURATION_TEST = 450 //ITI
-const TRIAL_DURATION_TEST = 450
-const TEST_PROCEDURE_REPS = 1 // The final number of trials =  TEST_PROCEDURE_TESTS_REPS * test_stimuli.length
+const FIXATION_STARTS_TEST = 150 //ITI
+const CIRCLE_DURATION_TEST = 150
+const TRIAL_DURATION_TEST = 600 // (FIXATION_DURATION_TEST  + FIXATION_DURATION_TEST)
+const TEST_PROCEDURE_REPS = 15 // The final number of trials =  TEST_PROCEDURE_TESTS_REPS * test_stimuli.length
 
 const STIMULUS_HEIGHT = 150
 const STIMULUS_WIDTH = 150
@@ -115,8 +119,8 @@ post_trial_gap: 2000
 /* training trials */
 //50% go, 50% no go
 var training_stimuli = [
-{ stimulus: "jsPsych/examples/img/blue.png", data: { training_part: 'test', correct_response_training: 'space' } },
-{ stimulus: "jsPsych/examples/img/orange.png", data: { training_part: 'test', correct_response_training: jsPsych.NO_KEYS} }
+{ stimulus: "jsPsych/examples/img/blue.png", data: { training_part: 'test', correct_response_training: ' ' } },
+{ stimulus: "jsPsych/examples/img/orange.png", data: { training_part: 'test', correct_response_training: undefined} }
 ];
 
 
@@ -130,94 +134,105 @@ var test_stimuli = [
 { stimulus: "jsPsych/examples/img/blue.png", data: { test_part: 'test', correct_response: ' ' } },
 { stimulus: "jsPsych/examples/img/blue.png", data: { test_part: 'test', correct_response: ' ' } },
 { stimulus: "jsPsych/examples/img/blue.png", data: { test_part: 'test', correct_response: ' ' } },
-{ stimulus: "jsPsych/examples/img/orange.png", data: { test_part: 'test', correct_response: jsPsych.NO_KEYS} },
-{ stimulus: "jsPsych/examples/img/orange.png", data: { test_part: 'test', correct_response: jsPsych.NO_KEYS} },
-{ stimulus: "jsPsych/examples/img/orange.png", data: { test_part: 'test', correct_response: jsPsych.NO_KEYS} }
+{ stimulus: "jsPsych/examples/img/orange.png", data: { test_part: 'test', correct_response: undefined} },
+{ stimulus: "jsPsych/examples/img/orange.png", data: { test_part: 'test', correct_response: undefined} },
+{ stimulus: "jsPsych/examples/img/orange.png", data: { test_part: 'test', correct_response: undefined} }
 ];
 
-// fixation cross
-var fixation_training = {
-type: 'html-keyboard-response',
-stimulus: '<div style="font-size:60px;">+</div>',
-choices: jsPsych.NO_KEYS,
-trial_duration: FIXATION_DURATION_TRAINING,
-data: {training_part: 'fixation'}
-}
 
-var fixation_test = {
-type: 'html-keyboard-response',
-stimulus: '<div style="font-size:60px;">+</div>',
-choices: jsPsych.NO_KEYS,
-trial_duration: FIXATION_DURATION_TEST,
-data: {test_part: 'fixation'}
+
+/////////////////////////// * Train procedure -> Fixation_train, circle_train * ///////////////////////////*
+
+var fixation_train =  {
+              obj_type: 'cross',
+              line_length: 20,
+              show_start_time: FIXATION_STARTS_TRAIN,
+            }
+
+var circle_train = {
+        obj_type: 'image',
+        file: jsPsych.timelineVariable('stimulus'),
+        width: STIMULUS_WIDTH, 
+        height: STIMULUS_HEIGHT,
+        show_start_time: 0, // ms after the start of the trial
+        show_end_time: CIRCLE_DURATION_TRAIN
+      }
+
+var train = {
+        type: 'psychophysics',
+        stimuli: [fixation_train, circle_train],
+        response_ends_trial: false,
+        trial_duration: TRIAL_DURATION_TRAIN,
+        background_color:"#BEBEBE" ,
+        data: jsPsych.timelineVariable('data'),
+
+        on_finish: function(data){
+    if((data.key_press == data.correct_response_training) || (data.response == 'Spacebar')){ //last part for older browsers)
+        data.correct = true; // can add property correct by modify data object directly
+    } else {
+        data.correct = false;
+    }
+  }
 }
 
 var feedback = {
 type: 'html-keyboard-response',
 trial_duration: 1000,
 stimulus: function(){
-  var last_trial_correct = jsPsych.data.get().last(1).values()[0].correct;
-  if(last_trial_correct){
-  return "<h1 style='color: green'>¡Correcto!</h1>";
-  } else {
-  return "<h1 style='color: red'>Incorrecto.</h1>"
+    var last_trial_correct = jsPsych.data.get().last(1).values()[0].correct;
+    if(last_trial_correct){
+    return "<h1 style='color: green'>¡Correcto!</h1>";
+    } else {
+    return "<h1 style='color: red'>Incorrecto.</h1>"
+    }
   }
 }
-}
 
-var training = {
-on_start: function(trial) {
-    console.log('The trial is about to start.');
-    document.body.style.cursor = 'none';
-  }, 
-type: "image-keyboard-response",
-stimulus: jsPsych.timelineVariable('stimulus'),
-// choices: ['f', 'j'],
-trial_duration: TRIAL_DURATION_TRAINING,
-data: jsPsych.timelineVariable('data'),
-stimulus_height: STIMULUS_HEIGHT,
-stimulus_width: STIMULUS_WIDTH,
+var train_procedure = {
+  timeline: [train,feedback],
+  timeline_variables: training_stimuli,
+  repetitions: TRAINING_PROCEDURE_REPS,
+  randomize_order: true
+}   
+///////////////////////////// * Test procedure -> Fixation_test, circle_test *///////////////////////////
 
-on_finish: function(data){
-  if(data.key_press == jsPsych.pluginAPI.convertKeyCharacterToKeyCode(data.correct_response_training)){
-      data.correct = true; // can add property correct by modify data object directly
-  } else {
-      data.correct = false;
-  }
-}
-// on_finish: function(data){
-//     data.correct = data.key_press == jsPsych.pluginAPI.convertKeyCharacterToKeyCode(data.correct_response);
-// },
-}
+var fixation_test =  {
+              obj_type: 'cross',
+              line_length: 20,
+              show_start_time: FIXATION_STARTS_TEST,
+            }
+
+var circle_test = {
+        obj_type: 'image',
+        file: jsPsych.timelineVariable('stimulus'),
+        width: STIMULUS_WIDTH, 
+        height: STIMULUS_HEIGHT,
+        show_start_time: 0, // ms after the start of the trial
+        show_end_time: CIRCLE_DURATION_TEST
+      }
 
 var test = {
-type: "image-keyboard-response",
-stimulus: jsPsych.timelineVariable('stimulus'),
-// choices: ['f', 'j'],
-trial_duration: TRIAL_DURATION_TEST,
-data: jsPsych.timelineVariable('data'),
-stimulus_height: STIMULUS_HEIGHT,
-stimulus_width: STIMULUS_WIDTH,
-on_finish: function(data) { 
-            data.correct = data.response == data.correct_response;
-            console.log('data.response: ', data.response)
-            console.log('data.correct: ', data.correct)
+        type: 'psychophysics',
+        stimuli: [fixation_test, circle_test],
+        response_ends_trial: false,
+        trial_duration: TRIAL_DURATION_TEST,
+        background_color:"#BEBEBE" ,
+        data: jsPsych.timelineVariable('data'),
+        on_finish: function(data) { 
+            data.correct = (data.key_press == data.correct_response) || (data.response == 'Spacebar'); //last part for older browsers
+            
+            console.log('data.key_press: ', data.key_press)
+            console.log('data.correct_response: ', data.correct_response)
+            console.log('correct? : ', data.correct)
             }
-}
-
-var training_procedure = {
-timeline: [fixation_training, training,feedback],
-timeline_variables: training_stimuli,
-repetitions: TRAINING_PROCEDURE_REPS,
-randomize_order: true
-}
+    }
 
 var test_procedure = {
-timeline: [fixation_test, test],
-timeline_variables: test_stimuli,
-repetitions: TEST_PROCEDURE_REPS,
-randomize_order: true
-}
+  timeline: [test],
+  timeline_variables: test_stimuli,
+  repetitions: TEST_PROCEDURE_REPS,
+  randomize_order: true
+}   
 
   
   // Trial before end            
@@ -406,10 +421,10 @@ jsPsych.init({
 
 timeline: [
             fullscreen_trial,
-            // welcome_block,
-            // start_instructions,
-            // instructions_training,
-            // training_procedure, 
+            welcome_block,
+            start_instructions,
+            instructions_training,
+            train_procedure, 
             instructions_test_begin,
             test_procedure,
             greetings, 
@@ -418,9 +433,9 @@ timeline: [
 
 preload_images: images,
 on_finish: function() {
-  // jsPsych.data.displayData();
+  jsPsych.data.displayData();
   //Go to URL
-  location.href = "https://gej1.github.io/liaa/"
+  // location.href = "https://gej1.github.io/liaa/"
 }
 });
     </script>
