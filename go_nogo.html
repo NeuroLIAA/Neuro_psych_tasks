@@ -33,14 +33,15 @@ var timeline = [];
 
 const FIXATION_DURATION_TRAINING = 900
 const TRIAL_DURATION_TRAINING = 900
-const TRAINING_PROCEDURE_REPS = 1 // The final number of trials =  TEST_PROCEDURE_TRAINING_REPS * training_stimuli.length
+const TRAINING_PROCEDURE_REPS = 3 // The final number of trials =  TEST_PROCEDURE_TRAINING_REPS * training_stimuli.length
 
-const FIXATION_DURATION_TEST = 450
+const FIXATION_DURATION_TEST = 450 //ITI
 const TRIAL_DURATION_TEST = 450
 const TEST_PROCEDURE_REPS = 1 // The final number of trials =  TEST_PROCEDURE_TESTS_REPS * test_stimuli.length
 
 const STIMULUS_HEIGHT = 150
 const STIMULUS_WIDTH = 150
+
 
 
 // full screen trial 
@@ -51,6 +52,7 @@ var fullscreen_trial = {
   message: '<h2>Te damos la bienvenida al experimento,</h2>'+' <h2>por favor presioná el botón para ir a pantalla completa </h2>',
   button_label: 'Pantalla completa'
 }
+
 
 // Welcome
 var welcome_block = {
@@ -71,8 +73,6 @@ var welcome_block = {
             </table><br>`,
             button_label: "Continuar"
             };
-
-
 
 /* define instructions trial */
 
@@ -123,13 +123,13 @@ var training_stimuli = [
 /* test trials */
 //70% go, 30% no go  
 var test_stimuli = [
-{ stimulus: "jsPsych/examples/img/blue.png", data: { test_part: 'test', correct_response: 'space' } },
-{ stimulus: "jsPsych/examples/img/blue.png", data: { test_part: 'test', correct_response: 'space' } },
-{ stimulus: "jsPsych/examples/img/blue.png", data: { test_part: 'test', correct_response: 'space' } },
-{ stimulus: "jsPsych/examples/img/blue.png", data: { test_part: 'test', correct_response: 'space' } },
-{ stimulus: "jsPsych/examples/img/blue.png", data: { test_part: 'test', correct_response: 'space' } },
-{ stimulus: "jsPsych/examples/img/blue.png", data: { test_part: 'test', correct_response: 'space' } },
-{ stimulus: "jsPsych/examples/img/blue.png", data: { test_part: 'test', correct_response: 'space' } },
+{ stimulus: "jsPsych/examples/img/blue.png", data: { test_part: 'test', correct_response: ' ' } },
+{ stimulus: "jsPsych/examples/img/blue.png", data: { test_part: 'test', correct_response: ' ' } },
+{ stimulus: "jsPsych/examples/img/blue.png", data: { test_part: 'test', correct_response: ' ' } },
+{ stimulus: "jsPsych/examples/img/blue.png", data: { test_part: 'test', correct_response: ' ' } },
+{ stimulus: "jsPsych/examples/img/blue.png", data: { test_part: 'test', correct_response: ' ' } },
+{ stimulus: "jsPsych/examples/img/blue.png", data: { test_part: 'test', correct_response: ' ' } },
+{ stimulus: "jsPsych/examples/img/blue.png", data: { test_part: 'test', correct_response: ' ' } },
 { stimulus: "jsPsych/examples/img/orange.png", data: { test_part: 'test', correct_response: jsPsych.NO_KEYS} },
 { stimulus: "jsPsych/examples/img/orange.png", data: { test_part: 'test', correct_response: jsPsych.NO_KEYS} },
 { stimulus: "jsPsych/examples/img/orange.png", data: { test_part: 'test', correct_response: jsPsych.NO_KEYS} }
@@ -190,18 +190,20 @@ on_finish: function(data){
 // },
 }
 
-  var test = {
-    type: "image-keyboard-response",
-    stimulus: jsPsych.timelineVariable('stimulus'),
-    // choices: ['f', 'j'],
-    trial_duration: TRIAL_DURATION_TEST,
-    data: jsPsych.timelineVariable('data'),
-    stimulus_height: STIMULUS_HEIGHT,
-    stimulus_width: STIMULUS_WIDTH,
-    on_finish: function (data) {
-      data.correct = data.key_press == jsPsych.pluginAPI.convertKeyCharacterToKeyCode(data.correct_response);
-    }
-  }
+var test = {
+type: "image-keyboard-response",
+stimulus: jsPsych.timelineVariable('stimulus'),
+// choices: ['f', 'j'],
+trial_duration: TRIAL_DURATION_TEST,
+data: jsPsych.timelineVariable('data'),
+stimulus_height: STIMULUS_HEIGHT,
+stimulus_width: STIMULUS_WIDTH,
+on_finish: function(data) { 
+            data.correct = data.response == data.correct_response;
+            console.log('data.response: ', data.response)
+            console.log('data.correct: ', data.correct)
+            }
+}
 
 var training_procedure = {
 timeline: [fixation_training, training,feedback],
@@ -218,7 +220,7 @@ randomize_order: true
 }
 
   
-// Trial before end            
+  // Trial before end            
   var greetings = {
   on_start: function(trial) {
     console.log('The trial is about to start.');
@@ -229,7 +231,6 @@ randomize_order: true
           <h2><strong>Es muy importante que luego de verlos presiones en el botón <b>"Enviar datos y terminar"</b></h2>`,
   choices: ['<strong>Ver resultados</strong>']
   };
-  
   /* define debrief */
 
         var debrief_block = {
@@ -244,6 +245,7 @@ randomize_order: true
                 
                 var N  = trials.filterCustom(function(trial){
                   return trial.rt !== null;
+                  
                 }).count()
                 
                 var mean_response_time = Math.round(trials.select('rt').sum()/N); //change this if you want only time of correct
@@ -350,7 +352,7 @@ randomize_order: true
                 
                 var accuracy = Math.round(correct_trials.count() / trials.count() * 100);
                 
-                 
+                
                 var N  = trials.filterCustom(function(trial){
                   return trial.rt !== null;
                   
@@ -361,7 +363,7 @@ randomize_order: true
                 // console.log("N: ", N)
                 // console.log("acc: ", accuracy)
                 // console.log("rt: ", mean_response_time)
-                                
+                
                 jsPsych.data.addProperties({'mean_rt': mean_response_time});
                 jsPsych.data.addProperties({'accuracy': accuracy});
                 
@@ -379,7 +381,8 @@ randomize_order: true
                 <span id="procent"></span> 
                 </div>   
                     </td>
-                <td>                    
+                <td>
+                     
                 <p class= 'responseText'>Tiempo promedio</p>
                 <div class="canvas-wrap">
                 <canvas id="canvas2" width="200" height="200"></canvas>
@@ -401,20 +404,21 @@ randomize_order: true
 /* start the experiment */
 jsPsych.init({
 
-timeline: [ 
+timeline: [
             fullscreen_trial,
-            welcome_block, 
-            start_instructions,
-            instructions_training,
-            training_procedure, 
+            // welcome_block,
+            // start_instructions,
+            // instructions_training,
+            // training_procedure, 
             instructions_test_begin,
-            test_procedure,greetings,
+            test_procedure,
+            greetings, 
             debrief_block
           ],
 
 preload_images: images,
 on_finish: function() {
-  jsPsych.data.displayData();
+  // jsPsych.data.displayData();
   //Go to URL
   location.href = "https://gej1.github.io/liaa/"
 }
