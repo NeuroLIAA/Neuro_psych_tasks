@@ -1,0 +1,217 @@
+//STYLE: Gray background
+document.body.style.backgroundColor = "#BEBEBE";
+
+let timeline = [];
+
+timelineVariables = [];
+
+//Constants
+
+const RADIUS = 20;
+
+const DOTS = [
+  { x: 25, y: 25, content: "1" },
+  { x: 725, y: 25, content: "2" },
+  { x: 25, y: 725, content: "3" },
+  { x: 725, y: 725, content: "4" },
+  { x: 375, y: 375, content: "5" },
+];
+const DOTS2 = [
+  { x: 500, y: 600, content: "1" },
+  { x: 200 * 1.2, y: 300, content: "A" },
+  { x: 270 * 1.8, y: 210 * 1.2, content: "2" },
+  { x: 180 * 1.2, y: 300 * 1.2, content: "B" },
+  { x: 50 * 1.2, y: 90 * 1.8, content: "3" },
+  { x: 400 * 1.8, y: 200 * 1.2, content: "C" },
+  { x: 50, y: 500, content: "4" },
+  { x: 40, y: 90, content: "D" },
+  { x: 330, y: 120, content: "5" },
+  { x: 275, y: 450, content: "E" },
+  { x: 550, y: 100, content: "6" },
+  { x: 225, y: 130, content: "F" },
+];
+const DOTS3 = [
+  { x: 100 * 3, y: 100 * 2, content: "1" },
+  { x: 200 * 2, y: 200 * 1.2, content: "A" },
+  { x: 500, y: 210, content: "2" },
+  { x: 180 * 1.2, y: 300 * 1.2, content: "B" },
+  { x: 50 * 1.2, y: 90 * 1.8, content: "3" },
+  { x: 400 * 1.8, y: 200 * 1.2, content: "C" },
+];
+
+function drawDots(canvas, radius, coord) {
+  var ctx = canvas.getContext("2d");
+
+  for (let i = 0; i < coord.length; i++) {
+    let d = coord[i];
+    ctx.beginPath();
+    ctx.arc(d.x, d.y, radius, 0, 2 * Math.PI);
+    ctx.closePath();
+    ctx.stroke();
+    var text = d.content;
+    var font = "bold " + radius + "px serif";
+    ctx.font = font;
+    ctx.textBaseline = "top";
+    if (d.content.length > 1) {
+      ctx.fillText(text, d.x - radius / 2, d.y - radius / 2); // arreglando los casos donde hay 2 numeros
+    } else {
+      ctx.fillText(text, d.x - radius / 4, d.y - radius / 2);
+    }
+  }
+}
+
+function circleCollision(c1, c2) {
+  var a = c1.r + c2.r,
+    x = c1.x - c2.x,
+    y = c1.y - c2.y;
+
+  if (a > Math.sqrt(x * x + y * y)) {
+    return true;
+  } else {
+    return false;
+  }
+}
+
+// Collision new
+function getDistance(x1, y1, x2, y2) {
+  let xDistance = x2 - x1;
+  let yDistance = y2 - y1;
+
+  return Math.sqrt(Math.pow(xDistance, 2) + Math.pow(yDistance, 2)); // Da 0 si uno esta encima del otro
+}
+
+function checkForDot(x, y, RADIUS, isDrawing, ctx, dots_coord) {
+  for (let i = 0; i < dots_coord.length; i++) {
+    let d = dots_coord[i];
+    let c1 = { x: d.x, y: d.y, r: RADIUS };
+    let c2 = { x: x, y: y, r: RADIUS };
+    if (
+      getDistance(c1.x, c1.y, c2.x, c2.y) < 1.15 * RADIUS &&
+      isDrawing === true
+    ) {
+      console.log("They are colliding!");
+      ctx.beginPath();
+      ctx.arc(c1.x, c1.y, RADIUS, 0, 2 * Math.PI);
+      ctx.closePath();
+      ctx.fillStyle = "green";
+      ctx.fill();
+      ctx.beginPath();
+      ctx.fillStyle = "white";
+      if (d.content.length > 1) {
+        ctx.fillText(d.content, d.x - RADIUS / 2, d.y - RADIUS / 2); // arreglando los casos donde hay 2 numeros
+      } else {
+        ctx.fillText(d.content, d.x - RADIUS / 4, d.y - RADIUS / 2);
+      }
+      ctx.fill();
+      ctx.closePath();
+      ctx.stroke();
+    }
+  }
+}
+
+function filledCirc(canvas, left, right, radius, color) {
+  var ctx = canvas.getContext("2d");
+  ctx.beginPath();
+  ctx.arc(left, right, radius, 0, 2 * Math.PI);
+  ctx.fillStyle = "red";
+  ctx.fill();
+}
+
+// // the "auto_preload: true" setting tells the plugin to automatically find
+// // stimuli to preload based the main experiment timeline (used in jsPsych.init)
+var preload = {
+  type: "preload",
+  auto_preload: true,
+};
+
+var fullScreen = {
+  type: "fullscreen",
+  fullscreen_mode: true,
+  message:
+    "<p>El experimento ira a pantalla completa cuando usted presione el boton que se encuentra debajo</p><br>",
+  button_label: "Continuar a pantalla completa",
+};
+
+let cm_resize = {
+  type: "virtual-chinrest",
+  blindspot_reps: 2,
+  resize_units: "cm",
+  pixels_per_unit: 50,
+  item_path: "jspsych-6.3.0/examples/img/card.png",
+};
+
+let trial = {
+  type: "canvas-button-response-modified",
+  stimulus: function (c) {
+    // Necesito hacer los 25 circulitos
+    dots_coord = DOTS;
+    drawDots(c, RADIUS, DOTS);
+  },
+  //   prompt: "<p>What color is the circle?</p>",
+  canvas_size: [750, 750],
+  canvas_background_color: "#BEBEBE",
+  //   data: { color: "blue", radius: 100 },
+};
+let trial2 = {
+  type: "canvas-button-response-modified",
+  stimulus: function (c) {
+    dots_coord = DOTS2;
+    // Necesito hacer los 25 circulitos
+    drawDots(c, RADIUS, DOTS2);
+  },
+  //   prompt: "<p>What color is the circle?</p>",
+  canvas_size: [750, 750],
+  canvas_background_color: "#BEBEBE",
+  //   data: { color: "blue", radius: 100 },
+};
+let trial3 = {
+  type: "canvas-button-response-modified",
+  stimulus: function (c) {
+    dots_coord = DOTS3;
+    drawDots(c, RADIUS, DOTS3);
+  },
+  //   prompt: "<p>What color is the circle?</p>",
+  canvas_size: [750, 750],
+  canvas_background_color: "#BEBEBE",
+  //   data: { color: "blue", radius: 100 },
+};
+
+var ends_or_not = {
+  type: "html-keyboard-response",
+  stimulus:
+    "<h1> Queres seguir? (presiona A) Queres terminar? (presiona L)<h/>",
+  choices: ["a", "l"],
+  on_finish: function (data) {
+    if (jsPsych.pluginAPI.compareKeys(data.response, "l")) {
+      jsPsych.endExperiment(
+        "El experimento termino porque presionar la letra L."
+      );
+    }
+  },
+};
+
+jsPsych.init({
+  timeline: [
+    preload,
+    fullScreen,
+    cm_resize,
+    trial,
+    ends_or_not,
+    trial2,
+    ends_or_not,
+    trial3,
+  ],
+  // timeline: [preload, trial, trial2, trial3],
+
+  on_finish: function () {
+    // Display data
+    jsPsych.data.displayData();
+    //Go to URL
+    location.href = "https://gej1.github.io/endofexperiment"
+  },
+  //minimum browser size values
+  exclusions: {
+    min_width: 800,
+    min_height: 600,
+  },
+});
