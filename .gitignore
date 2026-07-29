@@ -1,0 +1,15 @@
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Datos de participantes: nunca versionar
+data/
+*.csv
+
+# Node (si en algun momento se agrega tooling)
+node_modules/

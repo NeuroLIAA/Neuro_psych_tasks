@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Trail Making Test</title>
+
+    <script src="lib/jspsych.js"></script>
+    <script src="lib/plugins/jspsych-html-keyboard-response.js"></script>
+    <script src="lib/plugins/jspsych-html-button-response.js"></script>
+    <script src="lib/plugins/jspsych-survey-html-form.js"></script>
+    <script src="lib/plugins/jspsych-instructions.js"></script>
+    <script src="lib/plugins/jspsych-preload.js"></script>
+    <script src="lib/plugins/jspsych-fullscreen.js"></script>
+
+    <!-- svg.js es dependencia de virtual-chinrest, va antes que el plugin -->
+    <script src="lib/svg.min.js"></script>
+    <script src="lib/plugins/jspsych-virtual-chinrest.js"></script>
+    <script src="lib/plugins/jspsych-trail-making-test.js"></script>
+
+    <link href="lib/css/jspsych_2.css" rel="stylesheet" type="text/css"></link>
+  </head>
+
+  <body></body>
+
+  <!-- coordinates.js define train_stimuli y test_stimuli, va antes del timeline -->
+  <script src="coordinates.js"></script>
+  <script src="TMT_PLUGIN.js"></script>
+</html>
