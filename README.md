@@ -9,7 +9,6 @@ Tareas de neurociencia y psicología para experimentos online, implementadas en 
 | [`CDT/`](CDT/) | Change Detection Task | `CDT/index.html` |
 | [`GONOGO/`](GONOGO/) | Go / No-Go | `GONOGO/index.html` |
 | [`TMT/`](TMT/) | Trail Making Test (A y B) | `TMT/index.html` |
-| [`antisaccades/`](antisaccades/) | Antisacadas con eye tracking por webcam | `antisaccades/antisaccades.js` |
 
 Cada carpeta es autocontenida: incluye su propia copia de jsPsych 6.3.1 en `lib/`, sus estímulos y sus imágenes. Se puede copiar una carpeta sola a un servidor y funciona.
 
